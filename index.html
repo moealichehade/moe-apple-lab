@@ -54,7 +54,7 @@ a{color:inherit} img{max-width:100%;display:block}
 <main id="top">
   <section class="hero container" id="home"><div class="hero-image"><img src="https://inksystem-xi.vercel.app/Untitled.png" alt="INKsystem — Designed to simplify. Founder seated in the branded chair." fetchpriority="high"></div><div class="hero-links"><a class="btn primary" href="#shortcuts">Explore the library</a><a class="btn secondary" href="#about">Meet the founder</a></div></section>
 
-  <section class="section container milestone-section" aria-labelledby="milestone-title"><div class="milestone"><div><div class="eyebrow">A growing community</div><h2 id="milestone-title">Designed to simplify. Shared with everyone.</h2><p>Thank you to our Threads and Facebook community.</p></div><div class="milestone-total"><strong id="downloadTotal">23,582</strong><span>Historical shortcut downloads</span><div class="milestone-likes">♡ 20,049 historical likes</div></div></div><p class="small milestone-note">Creator-reported historical downloads and likes, as of November 29, 2026. Not independently verified or a count of unique users.</p></section><section class="section container" aria-labelledby="intro-title">
+  <section class="section container" aria-labelledby="intro-title">
     <div class="eyebrow">Shortcuts · Automations · Productivity</div>
     <h2 id="intro-title">A professional shortcut library built around real systems.</h2>
     <p class="lede">INKsystem brings together practical Apple Shortcuts, connected workflows, and focused productivity systems created by Mohamad Ali Chehade. Browse the full collection and install the workflow that fits your day.</p>
@@ -191,7 +191,6 @@ searchInput.addEventListener('input',e=>{state.search=e.target.value;render();})
 
 document.querySelectorAll('[data-filter-collection]').forEach(btn=>btn.addEventListener('click',()=>{state.category=btn.dataset.filterCollection;document.getElementById('shortcuts').scrollIntoView({behavior:'smooth'});render();}));
 document.getElementById("sortOrder").addEventListener("change",e=>{state.sort=e.target.value;render();});
-const total=shortcuts.reduce((s,x)=>s+x.historicalDownloads,0);const totalEl=document.getElementById("downloadTotal");totalEl.textContent=total.toLocaleString("en-US");if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();const start=performance.now();function tick(now){const t=Math.min(1,(now-start)/1200);totalEl.textContent=Math.round(total*(1-Math.pow(1-t,3))).toLocaleString("en-US");if(t<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)}},{threshold:.3});observer.observe(totalEl)}
 render();
 </script>
 <script>(()=>{function reveal(){const id=decodeURIComponent(location.hash.slice(1));if(!id)return;const e=document.getElementById(id);if(!e)return;const details=e.closest('details');if(details){details.open=true;requestAnimationFrame(()=>e.scrollIntoView({block:'start'}))}}window.addEventListener('hashchange',reveal);reveal()})();</script></body>
